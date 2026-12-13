@@ -1,0 +1,124 @@
+{
+  "info": {
+    "_postman_id": "d60adfd6-1ef7-4e31-bb7f-3f3c6180f8e3",
+    "name": "Model Register Week 2 API",
+    "description": "CRUD checks for the Model Register categories and model entries. Run the category requests before creating model entries.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "categoryId", "value": "1" },
+    { "key": "modelId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories" }
+        },
+        {
+          "name": "Get category detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories/{{categoryId}}" }
+        },
+        {
+          "name": "Create category",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Collection\"\n}" },
+            "url": "{{baseUrl}}/api/categories"
+          }
+        },
+        {
+          "name": "Rename category",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Reference Collection\"\n}" },
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Delete category (must be unused)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/categories/{{categoryId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Models",
+      "item": [
+        {
+          "name": "List models",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/models" }
+        },
+        {
+          "name": "Search and filter models",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/models?search=sample&categoryId={{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "models"],
+              "query": [
+                { "key": "search", "value": "sample" },
+                { "key": "categoryId", "value": "{{categoryId}}" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get model detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/models/{{modelId}}" }
+        },
+        {
+          "name": "Create model",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contributor\": \"Sample Contributor\",\n  \"name\": \"Sample Model\",\n  \"description\": \"A short factual catalog entry.\",\n  \"categoryId\": {{categoryId}}\n}"
+            },
+            "url": "{{baseUrl}}/api/models"
+          }
+        },
+        {
+          "name": "Update model",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contributor\": \"Sample Contributor\",\n  \"name\": \"Updated Sample Model\",\n  \"description\": \"An updated factual catalog entry.\",\n  \"categoryId\": {{categoryId}}\n}"
+            },
+            "url": "{{baseUrl}}/api/models/{{modelId}}"
+          }
+        },
+        {
+          "name": "Partially update model",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Partially Updated Model\"\n}" },
+            "url": "{{baseUrl}}/api/models/{{modelId}}"
+          }
+        },
+        {
+          "name": "Reject invalid model",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"categoryId\": -1\n}" },
+            "url": "{{baseUrl}}/api/models"
+          }
+        },
+        {
+          "name": "Delete model",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/models/{{modelId}}" }
+        }
+      ]
+    }
+  ]
+}
